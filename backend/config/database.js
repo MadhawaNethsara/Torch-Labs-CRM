@@ -1,21 +1,16 @@
-const mongoose = require('mongoose');
-const { env } = require('./env');
+import mongoose from 'mongoose';
 
-async function connectDatabase() {
-  if (!env.mongoUri) {
-    throw new Error('MONGODB_URI is not set. Copy .env.example to .env and configure it.');
+let isConnected = false;
+
+export const connectDB = async () => {
+  if (isConnected) {
+    return;
   }
-
-  mongoose.set('strictQuery', true);
-
-  await mongoose.connect(env.mongoUri);
-}
-
-async function disconnectDatabase() {
-  await mongoose.disconnect();
-}
-
-module.exports = {
-  connectDatabase,
-  disconnectDatabase,
+  try {
+    const db = await mongoose.connect(process.env.MONGODB_URI);
+    isConnected = db.connections[0].readyState;
+    console.log("Connected to MongoDB Atlas");
+  } catch (error) {
+    console.error("Database connection error:", error);
+  }
 };
