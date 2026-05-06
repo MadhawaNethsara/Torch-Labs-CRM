@@ -133,3 +133,4 @@ Building this CRM reinforced how much clarity comes from **separating list filte
 ---
 
 *Torch Labs Software — internal / educational CRM demo.*
+"# Torch-Labs-CRM" 
