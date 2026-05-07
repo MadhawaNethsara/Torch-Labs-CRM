@@ -95,6 +95,7 @@ npm run preview   # optional local preview of the build
 | Email | `admin@example.com` |
 | Password | `password123` |
 
+
 **Sales users** are not predefined. An admin must create a **Salesperson** with **Login email** and **Password** (via the Sales team UI). Those credentials are used on the same login page; the API resolves either the hardcoded admin or a matching salesperson record.
 
 > **Security:** Replace the seeded admin and `JWT_SECRET` before any real deployment. Never commit real `.env` files.
@@ -131,6 +132,10 @@ All routes below are under the `/api` prefix (e.g. `POST /api/auth/login`).
 Building this CRM reinforced how much clarity comes from **separating list filters, authorization, and aggregates** on the server so the client stays thin. The most valuable challenges were **JWT claims and query scoping** for sales users (one wrong assumption leaks other people’s leads) and **streaming PDFs** while keeping validation and database work **before** attaching the response stream to avoid broken downloads. Trading a seeded admin for a full user table kept early iteration fast but also made the **limits of bootstrap auth** obvious: production systems need migration paths, password policies, and auditability from day one.
 
 ---
+
+#Demo Video Link - https://drive.google.com/drive/folders/1FeQI-0luY8ZYbGnmhd_Xyn7oO5d-gQvm?usp=sharing
+
+#Live Application Link - https://torchlab.vercel.app/login
 
 *Torch Labs Software — internal / educational CRM demo.*
 "# Torch-Labs-CRM" 
